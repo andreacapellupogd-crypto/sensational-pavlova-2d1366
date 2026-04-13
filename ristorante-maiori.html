@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ristorante Maiori | Cucina di Mare e Piemontese a Romagnano Sesia</title>
+    <meta name="description" content="L'anima di Maiori nel cuore del Piemonte. Cucina di mare, pizza nel forno a legna e Fassone piemontese.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <style>
+        :root {
+            --color-primary: #8B1A1A;
+            --color-primary-hover: #6B1212;
+            --color-accent: #C8922A;
+            --color-bg: #FAF7F2;
+            --color-surface: #F5F0E8;
+            --color-surface-2: #EDE8DF;
+            --color-text: #1A1208;
+            --color-text-muted: #6B5E4A;
+            --color-divider: #E0D5C5;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Lato', sans-serif;
+            --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px oklch(0.15 0.03 30 / 0.08);
+            --shadow-md: 0 4px 16px oklch(0.15 0.03 30 / 0.10);
+            --shadow-lg: 0 12px 32px oklch(0.15 0.03 30 / 0.14);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            z-index: 9999;
+            transition: top var(--transition);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+        }
+
+        .skip-link:focus { top: 0; }
+
+        /* Typography */
+        h1, h2, h3, .font-display { font-family: var(--font-display); }
+        
+        h1 { font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 600; line-height: 1.1; }
+        h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; line-height: 1.2; margin-bottom: 1.5rem; }
+        h3 { font-size: 22px; font-weight: 600; }
+        em { font-style: italic; }
+
+        .text-muted { color: var(--color-text-muted); }
+        .text-accent { color: var(--color-accent); }
+        .text-center { text-align: center; }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-inline: clamp(1.5rem, 5vw, 6rem);
+        }
+        .section-pad { padding-block: clamp(4rem, 8vw, 8rem); }
+        .grid { display: grid; gap: 2rem; }
+        .mt-12 { margin-top: 3rem; }
+
+        /* Shared Components */
+        .pill-accent {
+            display: inline-block;
+            background: rgba(200, 146, 42, 0.15); /* accent/15 */
+            color: var(--color-accent);
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 14px 32px; border-radius: var(--radius-full);
+            font-size: 16px; font-weight: 700; transition: all var(--transition); text-align: center;
+        }
+
+        .btn-primary { background-color: var(--color-primary); color: white; border: 2px solid var(--color-primary); }
+        .btn-primary:hover { background-color: var(--color-primary-hover); border-color: var(--color-primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .btn-outline-white { background-color: transparent; border: 2px solid white; color: white; }
+        .btn-outline-white:hover { background-color: white; color: var(--color-text); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .btn-white { background-color: white; color: var(--color-primary); border: 2px solid white; }
+        .btn-white:hover { background-color: var(--color-surface); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .btn-outline-primary { border: 2px solid var(--color-primary); color: var(--color-primary); background: transparent; }
+        .btn-outline-primary:hover { background: var(--color-primary); color: white; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 800ms cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- Navbar --- */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 0; z-index: 100; transition: all var(--transition); }
+        .navbar.scrolled { background-color: rgba(250, 247, 242, 0.95); backdrop-filter: blur(12px); box-shadow: var(--shadow-sm); padding: 0.75rem 0; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: white; transition: color var(--transition); }
+        .navbar.scrolled .logo { color: var(--color-text); }
+        .logo svg { color: var(--color-primary); }
+
+        .menu-toggle { display: block; color: white; min-height: 48px; min-width: 48px; padding: 0.5rem; z-index: 101; }
+        .navbar.scrolled .menu-toggle { color: var(--color-text); }
+
+        .nav-links { display: none; }
+        @media (min-width: 768px) {
+            .menu-toggle { display: none; }
+            .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+            .nav-link { font-weight: 500; color: white; font-size: 16px; transition: color var(--transition); min-height: 48px; display: flex; align-items: center; }
+            .navbar.scrolled .nav-link { color: var(--color-text); }
+            .nav-link:hover { color: var(--color-primary) !important; }
+        }
+
+        /* --- Hero --- */
+        .hero { position: relative; height: 100dvh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; z-index: 1; background-size: cover; background-position: center; }
+        .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(15,10,5,0.95) 0%, rgba(15,10,5,0.6) 100%); }
+
+        .hero-content { position: relative; z-index: 2; width: 100%; padding: 2rem; opacity: 0; transform: translateY(20px); animation: heroFadeIn 600ms ease forwards 200ms; text-shadow: 0 4px 16px rgba(0,0,0,0.8); }
+        @keyframes heroFadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        .hero-tag { font-family: var(--font-body); font-size: 12px; letter-spacing: 0.1em; color: var(--color-accent); text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 700; text-shadow: none; }
+        .hero-sub { font-family: var(--font-body); font-weight: 300; font-size: clamp(18px, 1rem + 1vw, 20px); color: rgba(255, 255, 255, 0.9); max-width: 60ch; margin: 0 auto; margin-top: 1.5rem; }
+        .hero-divider { width: 60px; height: 1.5px; background-color: var(--color-accent); border: none; margin: 24px auto; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .hero-actions { display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: center; margin-bottom: 2rem; }
+        @media (min-width: 640px) { .hero-actions { flex-direction: row; } }
+
+        .hero-social { font-size: 14px; opacity: 0.9; }
+        .scroll-down { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; color: var(--color-accent); animation: bounce 2s infinite ease-in-out; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+        @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+        /* --- Gallery Strip --- */
+        .gallery-strip { display: flex; gap: 12px; height: 320px; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 0; }
+        .gallery-strip::-webkit-scrollbar { display: none; }
+        .gallery-item { flex-shrink: 0; scroll-snap-align: center; border-radius: var(--radius-lg); overflow: hidden; background-color: var(--color-surface); }
+        .gallery-item:nth-child(1), .gallery-item:nth-child(3) { width: 35%; min-width: 280px; }
+        .gallery-item:nth-child(2) { width: 30%; min-width: 280px; }
+        .gallery-img { width: 100%; height: 100%; transition: transform 400ms ease; }
+        .gallery-item:hover .gallery-img { transform: scale(1.04); }
+
+        /* --- Trust Strip --- */
+        .trust-strip { background-color: var(--color-primary); color: white; }
+        .trust-layout { display: grid; gap: 3rem; }
+        @media (min-width: 768px) { .trust-layout { grid-template-columns: 45% 1fr; align-items: center; gap: 4rem; } }
+        .trust-stat h2 { font-size: clamp(3rem, 7vw, 80px); color: white; margin-bottom: 0.5rem; }
+        .trust-stat p { font-size: 18px; opacity: 0.9; max-width: 400px; font-weight: 300; line-height: 1.5; }
+        .trust-features { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 640px) { .trust-features { grid-template-columns: 1fr; } }
+        .trust-feature { display: flex; align-items: flex-start; gap: 1rem; font-size: 16px; font-weight: 300; }
+        .trust-icon { color: var(--color-accent); flex-shrink: 0; margin-top: 2px; }
+
+        /* --- Problem Narrative --- */
+        .problem-section { background-color: var(--color-bg); }
+        .problem-layout { display: grid; gap: 4rem; }
+        @media (min-width: 1024px) { .problem-layout { grid-template-columns: 55% 45%; align-items: center; } }
+        .problem-content h2 { max-width: 600px; }
+        .problem-content p { font-weight: 300; font-size: 18px; margin-bottom: 1.5rem; max-width: 600px; }
+        .img-wrapper { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); height: 100%; min-height: 400px; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Menu Section --- */
+        .menu-section { background-color: var(--color-surface); }
+        .menu-grid { display: grid; gap: 24px; }
+        .menu-hero-card { position: relative; width: 100%; height: 280px; border-radius: var(--radius-lg); overflow: hidden; }
+        .menu-hero-bg { position: absolute; inset: 0; z-index: 1; background-size: cover; background-position: center; }
+        .menu-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,8,0,0.85), transparent); }
+        .menu-hero-content { position: absolute; bottom: 0; left: 0; width: 100%; z-index: 2; padding: 32px; color: white; }
+        .menu-hero-content h3 { font-size: 36px; margin-bottom: 0.5rem; }
+        .menu-hero-content p { font-size: 16px; opacity: 0.9; font-weight: 300; max-width: 600px; }
+        .menu-small-cards { display: grid; gap: 24px; }
+        @media (min-width: 768px) { .menu-small-cards { grid-template-columns: repeat(3, 1fr); } }
+        .menu-card { background-color: white; padding: 28px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: all var(--transition); }
+        .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .menu-card-icon { color: var(--color-primary); margin-bottom: 1.5rem; }
+        .menu-card h3 { margin-bottom: 0.75rem; color: var(--color-text); }
+        .menu-card p { color: var(--color-text-muted); font-size: 15px; font-weight: 300; line-height: 1.5; }
+
+        /* --- Testimonials --- */
+        .testimonials { background-color: var(--color-bg); overflow: hidden; }
+        .testimonials-slider { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2rem; margin-inline: -1rem; padding-inline: 1rem; }
+        .testimonials-slider::-webkit-scrollbar { height: 8px; }
+        .testimonials-slider::-webkit-scrollbar-track { background: var(--color-surface-2); border-radius: 4px; }
+        .testimonials-slider::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 4px; }
+
+        .review-card { position: relative; background-color: var(--color-surface); padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: all var(--transition); display: flex; flex-direction: column; z-index: 1; min-width: 310px; width: 80vw; max-width: 400px; scroll-snap-align: center; flex-shrink: 0; }
+        .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        @media (min-width: 768px) { .review-card { width: calc(33.333% - 16px); } .testimonials-slider { margin-inline: 0; padding-inline: 0; } }
+
+        .quote-mark { position: absolute; right: 20px; top: -10px; font-family: var(--font-display); font-size: 120px; color: rgba(200, 146, 42, 0.15); line-height: 1; user-select: none; pointer-events: none; z-index: -1; }
+        .reviewer-info h4 { font-family: var(--font-body); font-size: 16px; color: var(--color-text); font-weight: 700; margin-top: 1.5rem; }
+        .review-text { font-style: italic; color: var(--color-text-muted); margin-top: 1.5rem; font-weight: 300; font-size: 16px; flex-grow: 1; line-height: 1.5; }
+        .stars { display: flex; color: var(--color-accent); gap: 2px; margin-bottom: 0.5rem; }
+
+        /* --- Extra Reviews Grid --- */
+        .reviews-grid-5 { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+        .reviews-grid-5 .review-card { width: 100%; min-width: 0; max-width: 100%; padding-bottom: 4rem; scroll-snap-align: none; }
+        @media (min-width: 768px) { .reviews-grid-5 .review-card { width: calc(33.333% - 16px); } }
+
+        /* --- Primary CTA Split Layout Narrowed --- */
+        .cta-section { background-color: var(--color-bg); }
+        .cta-wrapper { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); }
+        .cta-grid { display: grid; width: 100%; }
+        @media (min-width: 1024px) { .cta-grid { grid-template-columns: 1fr 1fr; } }
+        .cta-text-block { background-color: var(--color-primary); color: white; padding: clamp(3rem, 5vw, 5rem); display: flex; flex-direction: column; justify-content: center; text-align: left; }
+        .cta-img-block { background-image: url('./Screenshot 2026-04-13 alle 20.57.12.png'); background-size: cover; background-position: center; min-height: 400px; }
+
+        .urgency-badge { display: inline-block; padding: 6px 14px; border: 1px solid rgba(255,255,255,0.3); background: #6B1212; border-radius: var(--radius-full); color: white; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 2rem; }
+        .cta-dots { font-size: 24px; color: var(--color-accent); margin-bottom: 1rem; letter-spacing: 4px; }
+        .cta-text-block h2 { font-size: clamp(2.5rem, 5vw, 52px); font-style: italic; margin-bottom: 0.5rem; color: white; }
+        .cta-sub { font-size: 18px; color: rgba(255,255,255,0.85); font-weight: 300; margin-bottom: 2rem; max-width: 500px; }
+        .cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+        .btn-ghost-white { color: rgba(255,255,255,0.8); font-weight: 400; transition: color var(--transition); }
+        .btn-ghost-white:hover { color: white; }
+        .cta-info { display: flex; align-items: center; gap: 0.5rem; font-size: 14px; font-weight: 300; opacity: 0.8; margin-top: 2.5rem; }
+
+        /* --- About --- */
+        .about-section { background-color: var(--color-surface-2); }
+        .about-layout { display: grid; gap: 4rem; }
+        @media (min-width: 1024px) { .about-layout { grid-template-columns: 1fr 1fr; align-items: center; } }
+        .about-content h2 { margin-bottom: 1.5rem; }
+        .about-content p { font-weight: 300; font-size: 18px; margin-bottom: 1.5rem; }
+        .about-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+        .number-stat { display: flex; flex-direction: column; }
+        .number-val { font-family: var(--font-display); font-size: 48px; font-weight: 600; color: var(--color-primary); line-height: 1; margin-bottom: 0.5rem; }
+        .number-label { font-size: 14px; color: var(--color-text-muted); font-weight: 300; }
+        .about-img { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); height: 100%; min-height: 400px; }
+
+        /* --- Location --- */
+        .location-section { background-color: var(--color-surface); }
+        .location-layout { display: grid; gap: 4rem; }
+        @media (min-width: 1024px) { .location-layout { grid-template-columns: 1fr 1.5fr; } }
+        .info-card { display: flex; flex-direction: column; justify-content: center; }
+        .info-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+        .info-item:last-child { margin-bottom: 0; }
+        .info-icon { color: var(--color-primary); flex-shrink: 0; margin-top: 2px;}
+        .info-text h4 { font-size: 18px; font-weight: 700; margin-bottom: 0.25rem; font-family: var(--font-body); }
+        .info-text p { font-weight: 300; color: var(--color-text-muted); }
+
+        .map-wrapper { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); height: 450px; background-color: var(--color-divider); }
+        .map-wrapper iframe { width: 100%; height: 100%; border: none; }
+
+        /* --- Footer --- */
+        .footer { background-color: var(--color-text); color: white; padding: 4rem 0 2rem; text-align: center; }
+        .footer-content { display: flex; flex-direction: column; align-items: center; gap: 2rem; margin-bottom: 3rem; }
+        .footer .logo svg { color: white; }
+        .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; font-weight: 300; }
+        .footer-links a { transition: color var(--transition); }
+        .footer-links a:hover { color: var(--color-primary); }
+        .footer-love { font-style: italic; font-weight: 300; font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
+        .copyright { color: rgba(255,255,255,0.4); font-size: 14px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; font-weight: 300; }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Salta al contenuto principale</a>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo" aria-label="Ristorante Maiori Home">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.5 28V4.5H5.8L16 19.5L26.2 4.5H28.5V28H25.5V10.5L16 24.5L6.5 10.5V28H3.5Z" fill="currentColor"/>
+                </svg>
+                Maiori
+            </a>
+            
+            <button class="menu-toggle" aria-label="Apri menu">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#chi-siamo" class="nav-link">Chi Siamo</a>
+                <a href="#dove-siamo" class="nav-link">Dove Siamo</a>
+                <a href="#prenota" class="btn btn-primary" style="margin-left: 1rem;">Prenota un Tavolo &rarr;</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg" style="background-image: url('./pizzeria-ristorante-maiori.jpg');" loading="eager"></div>
+            <div class="hero-content">
+                <div class="hero-tag">ROMAGNANO SESIA · CUCINA MARINARA E PIEMONTESE</div>
+                <h1>L'anima di Maiori<br><em>nel cuore del Piemonte.</em></h1>
+                <p class="hero-sub">Specialità di mare dell'antica tradizione di Maiori, pizza verace al forno a legna e la migliore Fassona. Accoglienza vera con Biagio, Rossella e Alessandro.</p>
+                <hr class="hero-divider">
+                <div class="hero-actions">
+                    <a href="#prenota" class="btn btn-primary">Prenota un Tavolo &rarr;</a>
+                    <a href="#menu" class="btn btn-outline-white">Scopri il Menu</a>
+                </div>
+                <div class="hero-social">
+                    <span style="color:var(--color-accent); text-shadow:none;">⭐⭐⭐⭐⭐</span> Valutato 4.0 su 325 Recensioni TripAdvisor
+                </div>
+            </div>
+            <div class="scroll-down">
+                <i data-lucide="chevron-down" size="32"></i>
+            </div>
+        </section>
+
+        <!-- Gallery Strip -->
+        <div class="gallery-strip">
+            <div class="gallery-item reveal"><img src="./unnamed (1).jpg" alt="Sala del Ristorante Maiori" class="gallery-img" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="./images.jpeg" alt="Dettaglio di un piatto tradizionale" class="gallery-img" loading="lazy"></div>
+            <div class="gallery-item reveal"><img src="./unnamed (2).jpg" alt="Tavolo illuminato" class="gallery-img" loading="lazy"></div>
+        </div>
+
+        <!-- Trust Strip -->
+        <section class="trust-strip section-pad">
+            <div class="container trust-layout">
+                <div class="trust-stat reveal">
+                    <h2>Dal 1990</h2>
+                    <p>Biagio, Rossella e Alessandro vi danno il benvenuto a casa. Un viaggio nel gusto genuino, dalla magia della Costa d'Amalfi alle terre del Piemonte.</p>
+                </div>
+                <div class="trust-features reveal">
+                    <div class="trust-feature">
+                        <i data-lucide="award" class="trust-icon" size="32"></i>
+                        <span><strong style="display:block; font-weight:700;">Travellers' Choice TripAdvisor</strong><span style="font-size:14px; opacity:0.85;">Top 10% mondiale</span></span>
+                    </div>
+                    <div class="trust-feature">
+                        <i data-lucide="medal" class="trust-icon" size="32"></i>
+                        <span><strong style="display:block; font-weight:700;">N. 2 di 21</strong><span style="font-size:14px; opacity:0.85;">Ristoranti a Romagnano Sesia</span></span>
+                    </div>
+                    <div class="trust-feature">
+                        <i data-lucide="star" class="trust-icon" size="32"></i>
+                        <span><strong style="display:block; font-weight:700;">325 Recensioni</strong><span style="font-size:14px; opacity:0.85;">Media eccellente 4.0</span></span>
+                    </div>
+                    <div class="trust-feature">
+                        <i data-lucide="utensils" class="trust-icon" size="32"></i>
+                        <span><strong style="display:block; font-weight:700;">Mare, Pizza & Terra</strong><span style="font-size:14px; opacity:0.85;">Cucina campana e Fassone piemontese</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problema / Filosofia -->
+        <section class="problem-section section-pad" id="filosofia">
+            <div class="container problem-layout">
+                <div class="problem-content reveal">
+                    <div class="pill-accent">La Nostra Promessa</div>
+                    <h2>Cerchi un posto dove mangiare davvero bene — <em>senza sorprese?</em></h2>
+                    <p class="text-muted">Troppi ristoranti offrono menu infiniti che cambiano senza criterio o perdono il contatto con l'autenticità. Tu cerchi una cucina sincera: il profumo del pesce fresco, la fragranza ineguagliabile della pizza a legna o la succulenza della vera carne Fassona.</p>
+                    <p class="text-muted">Al Ristorante Maiori troverai esattamente questo, insieme all'accoglienza calorosa di una famiglia che da decenni regala ai propri ospiti esperienze che fanno sentire a casa. Una certezza per il palato e per i tuoi momenti da ricordare.</p>
+                </div>
+                <div class="img-wrapper reveal">
+                    <img src="./unnamed.jpg" alt="Atmosfera sala da pranzo" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Menu -->
+        <section class="menu-section section-pad" id="menu">
+            <div class="container">
+                <div class="reveal text-center" style="margin-bottom: 3rem;">
+                    <div class="pill-accent" style="margin: 0 auto 1rem;">Il Nostro Menu</div>
+                    <h2>I sapori che ti <em>aspettano</em></h2>
+                </div>
+                
+                <div class="menu-grid">
+                    <div class="menu-hero-card reveal">
+                        <div class="menu-hero-bg" style="background-image: url('./unnamed (3).jpg');"></div>
+                        <div class="menu-hero-content">
+                            <div class="pill-accent" style="color: white; background: rgba(255,255,255,0.2);">La Nostra Costiera</div>
+                            <h3>Eccellenze di Mare</h3>
+                            <p>Scialatielli ai profumi mediterranei, squisite grigliate di pescato freschissimo e i sapori tipici e inconfondibili della Costiera Amalfitana.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-small-cards">
+                        <div class="menu-card reveal">
+                            <i data-lucide="pizza" class="menu-card-icon" size="32"></i>
+                            <h3>Forno a Legna</h3>
+                            <p>La vera pizza, preparata con impasto a lunga lievitazione altamente digeribile e cotta rigorosamente nel nostro forno a legna artigianale.</p>
+                        </div>
+                        <div class="menu-card reveal">
+                            <i data-lucide="beef" class="menu-card-icon" size="32"></i>
+                            <h3>La Terra Piemontese</h3>
+                            <p>Per chi non rinuncia alla carne: tagli scelti di pregiata carne di Fassone Piemontese, servita con cura secondo le tradizioni di casa.</p>
+                        </div>
+                        <div class="menu-card reveal">
+                            <i data-lucide="cake-slice" class="menu-card-icon" size="32"></i>
+                            <h3>Momenti Dolci</h3>
+                            <p>La celebre Delizia al Limone di Sal De Riso, e l'immancabile <strong style="color:var(--color-primary);">Limoncello di nostra produzione</strong> per chiudere col sole del Sud.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12 reveal">
+                    <a href="#" class="btn btn-outline-primary shadow-sm" target="_blank">
+                        <i data-lucide="download" size="20"></i> Scarica il Menu Completo (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials section-pad">
+            <div class="container">
+                <div class="reveal text-center" style="margin-bottom: 3rem;">
+                    
+                    <!-- Nuovo Badge Travellers' Choice -->
+                    <div style="display:inline-flex; align-items:center; gap:10px; background: rgba(0,170,108,0.08); border: 1px solid rgba(0,170,108,0.3); border-radius: 9999px; padding: 8px 20px; margin-bottom: 24px;">
+                        <img src="https://cdn.simpleicons.org/tripadvisor/00AA6C" width="20" height="20" alt="TripAdvisor">
+                        <span style="font-family: var(--font-body); font-size: 13px; font-weight: 700; color: #00AA6C; letter-spacing: 0.05em;">
+                            TRAVELLERS' CHOICE 2024
+                        </span>
+                        <span style="font-family: var(--font-body); font-size: 13px; color: var(--color-text-muted);">
+                            · Top 10% dei ristoranti nel mondo
+                        </span>
+                    </div>
+
+                    <h2 style="margin-bottom: 0;">Cosa dicono i nostri ospiti</h2>
+                </div>
+                
+                <div class="testimonials-slider">
+                    <div class="review-card reveal">
+                        <span class="quote-mark">"</span>
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                        </div>
+                        <p class="review-text">Il nostro posto del cuore. La prima volta che siamo entrati è stato amore a prima vista! Non ve ne pentirete!</p>
+                        <div class="reviewer-info">
+                            <h4>Enny, Vercelli</h4>
+                            <span class="text-muted" style="font-size:13px;">TripAdvisor</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card reveal">
+                        <span class="quote-mark">"</span>
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                        </div>
+                        <p class="review-text">Si mangia sempre bene, camerieri super simpatici e professionali. Quando vengo in queste zone mi fermo sempre qui — una garanzia.</p>
+                        <div class="reviewer-info">
+                            <h4>Maverick, Milano Marittima</h4>
+                            <span class="text-muted" style="font-size:13px;">TripAdvisor</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card reveal">
+                        <span class="quote-mark">"</span>
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                        </div>
+                        <p class="review-text">Locale molto curato, servizio eccellente, cibo freschissimo. La Delizia al limone di Sal De Riso è imperdibile. Consiglio vivamente!</p>
+                        <div class="reviewer-info">
+                            <h4>Federica D., Novara</h4>
+                            <span class="text-muted" style="font-size:13px;">TripAdvisor</span>
+                        </div>
+                    </div>
+
+                    <div class="review-card reveal">
+                        <span class="quote-mark">"</span>
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                            <i data-lucide="star" fill="currentColor" size="16"></i>
+                        </div>
+                        <p class="review-text">Piatti di pesce sopraffini, crudi strepitosi, branzino in crosta di sale delizioso. Non rimarrete delusi.</p>
+                        <div class="reviewer-info">
+                            <h4>Maria, Valduggia</h4>
+                            <span class="text-muted" style="font-size:13px;">TripAdvisor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Conversione: Ristretta via container -->
+        <section class="cta-section section-pad" id="prenota">
+            <div class="container" style="max-width: 1040px;">
+                <div class="cta-wrapper reveal">
+                    <div class="cta-grid relative">
+                        <div class="cta-text-block">
+                            <span class="urgency-badge">⚡ Weekend quasi completo</span>
+                            <div class="cta-dots">···</div>
+                            <h2>Il tuo tavolo<br><em>ti aspetta.</em></h2>
+                            <p class="cta-sub">Disponibilità limitata nei weekend — prenota adesso per assicurarti l'esperienza che meriti.</p>
+                            
+                            <div class="cta-actions">
+                                <a href="tel:+393466624674" class="btn btn-white">
+                                    📞 +39 346 662 4674
+                                </a>
+                                <a href="https://wa.me/393466624674" target="_blank" rel="noopener noreferrer" class="btn-ghost-white" style="margin-top: 0.5rem; text-decoration: underline; text-underline-offset: 4px;">
+                                    o scrivici su WhatsApp &rarr;
+                                </a>
+                            </div>
+
+                            <div class="cta-info">
+                                <i data-lucide="clock" size="18"></i>
+                                <span>Mar-Dom: 12:00–14:00 e 19:00–23:00 (Lun chiuso)</span>
+                            </div>
+                        </div>
+                        <div class="cta-img-block"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chi Siamo -->
+        <section class="about-section section-pad" id="chi-siamo">
+            <div class="container about-layout">
+                <div class="about-content reveal">
+                    <h2>Una famiglia per <em>il tuo Cuore</em></h2>
+                    <p class="text-muted">Biagio, Rossella e il figlio Alessandro sono il cuore pulsante del Ristorante Maiori. Da anni portano con fierezza a Romagnano Sesia il calore travolgente della loro terra d'origine, unendolo sapientemente alle eccellenze nobili del Piemonte.</p>
+                    <p class="text-muted">Non siamo un ristorante qualunque — siamo una casa in cui si mangia bene, costruita attorno alla passione per il territorio, al mare limpido del Sud e alla pizza d'autore.</p>
+                    
+                    <div class="about-numbers">
+                        <div class="number-stat">
+                            <span class="number-val">30+</span>
+                            <span class="number-label">Anni di<br>esperienza</span>
+                        </div>
+                        <div class="number-stat">
+                            <span class="number-val" style="font-size: 38px; line-height: 1.25;">4.0</span>
+                            <span class="number-label">Punteggio<br>su TripAdvisor</span>
+                        </div>
+                        <div class="number-stat">
+                            <span class="number-val" style="font-size: 38px; line-height: 1.25;">100%</span>
+                            <span class="number-label">Dedizione<br>Familiare</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="img-wrapper reveal">
+                    <img src="./pizzeria-ristorante-maiori.jpg" alt="Famiglia del ristorante" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Dove Siamo -->
+        <section class="location-section section-pad" id="dove-siamo">
+            <div class="container">
+                <div class="reveal" style="margin-bottom: 3rem;">
+                    <h2>Vieni a <em>trovarci</em></h2>
+                </div>
+                <div class="location-layout">
+                    <div class="info-card reveal">
+                        <div class="info-item">
+                            <i data-lucide="map-pin" class="info-icon" size="28"></i>
+                            <div class="info-text">
+                                <h4>Indirizzo</h4>
+                                <p>Corso Vercelli, 5<br>28078 Romagnano Sesia (NO)</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i data-lucide="clock" class="info-icon" size="28"></i>
+                            <div class="info-text">
+                                <h4>Orari di Apertura</h4>
+                                <p>Mar-Dom: 12:00–14:00 / 19:00–23:00<br>Lunedì: Giorno di Chiusura</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i data-lucide="phone" class="info-icon" size="28"></i>
+                            <div class="info-text">
+                                <h4>Contatti Rapidi</h4>
+                                <p><a href="tel:+393466624674" style="display: block; margin-bottom: 0.25rem; color: var(--color-text);">+39 346 662 4674</a>
+                                <a href="mailto:ristorantemaiori@libero.it" style="display: block; margin-bottom: 0.25rem; color: var(--color-text);">ristorantemaiori@libero.it</a>
+                                <a href="http://www.ristorantemaiori.com" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); font-weight:700;">www.ristorantemaiori.com</a></p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <a href="https://maps.app.goo.gl/8hWimU6JCTCVoUMq9" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary" style="width: 100%;">
+                                Apri in Google Maps &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    <div class="map-wrapper reveal">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2800.7936353986955!2d8.3842188!3d45.6267861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478616110f22db2b%3A0xe21d0d97dbafbc08!2sCorso%20Vercelli%2C%205%2C%2028078%20Romagnano%20Sesia%20NO!5e0!3m2!1sit!2sit!4v1705600000000!5m2!1sit!2sit" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mappa posizione Ristorante Maiori">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extra Reviews -->
+        <section class="testimonials-extra section-pad" style="background-color: var(--color-bg);">
+            <div class="container">
+                <div class="reveal text-center" style="margin-bottom: 4rem;">
+                    <div class="pill-accent" style="margin: 0 auto 1rem;">La voce di chi ci sceglie</div>
+                    <h2 style="margin-bottom: 0;">Ancora più esperienze</h2>
+                </div>
+                
+                <div class="reviews-grid-5">
+                    <!-- Riga 1 (3 card) / Riga 2 (2 card flex-centrate) gestito tramite flex-wrap -->
+                    <div class="review-card reveal">
+                        <div class="stars"><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i></div>
+                        <p class="review-text">"Non ci sono parole per descrivere questo ristorante. È assolutamente il miglior posto dove recarsi per gustare dell'ottimo cibo. In tutta la provincia, e non solo, non troverete pizza più buona. Dagli antipasti al dolce, tutto è perfetto."</p>
+                        <div class="reviewer-info">
+                            <h4>Simone Giammarinaro Cerutti</h4>
+                            <span class="text-muted" style="font-size: 13px;">Local Guide</span>
+                        </div>
+                        <div style="position: absolute; bottom: 20px; right: 20px;">
+                            <img src="https://cdn.simpleicons.org/tripadvisor/00AA6C" width="20" height="20" alt="TripAdvisor">
+                        </div>
+                    </div>
+                    
+                    <div class="review-card reveal">
+                        <div class="stars"><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i></div>
+                        <p class="review-text">"Portato la famiglia per festeggiare il compleanno di mia moglie, sono stati disponibili per la riuscita della sorpresa. Servizio al tavolo ottimo, gestito da un personale serio che sa adattare il comportamento giusto in base al cliente."</p>
+                        <div class="reviewer-info">
+                            <h4>marco gibellino</h4>
+                            <span class="text-muted" style="font-size: 13px;">Local Guide</span>
+                        </div>
+                        <div style="position: absolute; bottom: 20px; right: 20px;">
+                            <img src="https://cdn.simpleicons.org/tripadvisor/00AA6C" width="20" height="20" alt="TripAdvisor">
+                        </div>
+                    </div>
+                    
+                    <div class="review-card reveal">
+                        <div class="stars"><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i></div>
+                        <p class="review-text">"Ristorante di mare in Valsesia! Piatti della tradizione marinara ben presentati e preparati con prodotti di qualità. A pranzo è possibile scegliere un menù business con gli stessi piatti à la carte. Consigliatissimo!"</p>
+                        <div class="reviewer-info">
+                            <h4>anna pobbiati</h4>
+                            <span class="text-muted" style="font-size: 13px;">Local Guide</span>
+                        </div>
+                        <div style="position: absolute; bottom: 20px; right: 20px;">
+                            <img src="https://cdn.simpleicons.org/tripadvisor/00AA6C" width="20" height="20" alt="TripAdvisor">
+                        </div>
+                    </div>
+
+                    <div class="review-card reveal">
+                        <div class="stars"><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i></div>
+                        <p class="review-text">"Servizio top e qualità dei prodotti spettacolare. Abbiamo pranzato con piatti a base di pesce, un ottimo vino abbinato su consiglio loro, e concluso con dessert e limoncello prodotto da loro."</p>
+                        <div class="reviewer-info">
+                            <h4>mikael baldin</h4>
+                            <span class="text-muted" style="font-size: 13px;">Local Guide</span>
+                        </div>
+                        <div style="position: absolute; bottom: 20px; right: 20px;">
+                            <img src="https://cdn.simpleicons.org/tripadvisor/00AA6C" width="20" height="20" alt="TripAdvisor">
+                        </div>
+                    </div>
+
+                    <div class="review-card reveal">
+                        <div class="stars"><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i><i data-lucide="star" fill="currentColor" size="16"></i></div>
+                        <p class="review-text">"Ottima esperienza, locale carino, personale professionale, simpatico e veloce, cucina molto molto buona. Ve lo consiglio ad occhi chiusi — anche i prezzi sono buoni soprattutto per la qualità servita!"</p>
+                        <div class="reviewer-info">
+                            <h4>Je Gieren</h4>
+                            <span class="text-muted" style="font-size: 13px;">Local Guide</span>
+                        </div>
+                        <div style="position: absolute; bottom: 20px; right: 20px;">
+                            <img src="https://cdn.simpleicons.org/tripadvisor/00AA6C" width="20" height="20" alt="TripAdvisor">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer: Scuro -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo" aria-label="Ristorante Maiori Home">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3.5 28V4.5H5.8L16 19.5L26.2 4.5H28.5V28H25.5V10.5L16 24.5L6.5 10.5V28H3.5Z" fill="currentColor"/>
+                    </svg>
+                    Maiori
+                </a>
+                <nav class="footer-links">
+                    <a href="#menu">Menu</a>
+                    <a href="#chi-siamo">Chi Siamo</a>
+                    <a href="#dove-siamo">Dove Siamo</a>
+                    <a href="#prenota">Prenota un Tavolo</a>
+                </nav>
+            </div>
+            
+            <p class="footer-love">"Fatto con passione per farvi sentire a casa. Biagio, Rossella e Alessandro."</p>
+            <div class="copyright">
+                &copy; 2025 Ristorante Maiori — Corso Vercelli, 5 — Romagnano Sesia (NO) | <a href="http://www.ristorantemaiori.com" target="_blank" style="text-decoration: underline;">www.ristorantemaiori.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sticky Navbar logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener('click', () => {
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.background = 'rgba(250, 247, 242, 0.98)';
+                    navLinks.style.padding = '1.5rem';
+                    navLinks.style.boxShadow = 'var(--shadow-sm)';
+                }
+            });
+
+            // Close menu on link click
+            const links = navLinks.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 768) {
+                        navLinks.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'row';
+                    navLinks.style.position = 'static';
+                    navLinks.style.background = 'transparent';
+                    navLinks.style.padding = '0';
+                    navLinks.style.boxShadow = 'none';
+                } else if (navLinks.style.flexDirection === 'row') {
+                    navLinks.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
